@@ -194,20 +194,20 @@ class Solution:
 * **空间复杂度**：**$O(n)$**（需要额外存储配对后的数组）
 
 ```python
-from typing import List
-
-
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        indexed_nums = sorted((num, i) for i, num in enumerate(nums))
-        left, right = 0, len(indexed_nums) - 1
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        idx_nums = sorted((num, i) for i, num in enumerate(nums))
+        indexed_n= sorted((num, i) for i, num in enumerate(nums))
 
+        left, right = 0, len(idx_nums) - 1
         while left < right:
-            curr_sum = indexed_nums[left][0] + indexed_nums[right][0]
-            if curr_sum == target:
-                idx1, idx2 = indexed_nums[left][1], indexed_nums[right][1]
-                return [idx1, idx2] if idx1 < idx2 else [idx2, idx1]
-            if curr_sum < target:
+            left_num, left_idx = idx_nums[left]
+            right_num, right_dix = idx_nums[right]
+            cur_sum = left_num + right_num
+
+            if cur_sum == target:
+                return [left_idx, right_dix] if left_idx < right_dix else [right_dix, left_idx]
+            if cur_sum < target:
                 left += 1
             else:
                 right -= 1
