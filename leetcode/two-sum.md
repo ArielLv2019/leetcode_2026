@@ -197,7 +197,6 @@ class Solution:
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
         idx_nums = sorted((num, i) for i, num in enumerate(nums))
-        indexed_n= sorted((num, i) for i, num in enumerate(nums))
 
         left, right = 0, len(idx_nums) - 1
         while left < right:
