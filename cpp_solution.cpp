@@ -1,55 +1,36 @@
-#include <algorithm>
+#include <string>
 #include <vector>
+#include <unordered_map>
+#include <utility>
 
 using namespace std;
 
 class Solution {
 public:
-    vector<vector<int>> threeSum(vector<int> & nums){
-        size_t n = nums.size();
-        if(n < 3){
-            return {};
+    vector<vector<string>> groupAnagrams(vector<string> & strs){
+        auto makeKey = [](const string& str) -> string {
+            vector<int> cnt(26,0);
+            for(char c : str){
+                ++cnt[c-'a'];
+            }
+
+            string key;
+            for(int x : cnt){
+                key += "#" + to_string(x);
+            }
+            return key;
+        };
+
+        unordered_map<string, vector<string>> groups;
+        groups.reserve(strs.size());
+        for(const auto& str : strs){
+            groups[makeKey(str)].push_back(str);
         }
 
-        sort(nums.begin(), nums.end());
-        vector<vector<int>> res;
-        for(size_t i = 0; i < n - 2; ++i){
-            if(nums[i] < 0){
-                break;
-            }
-
-            // 去重
-            if(i > 0 && nums[i] == nums[i-1]){
-                continue;
-            }
-
-            size_t left = i + 1, right = n - 1;
-            int target = -nums[i];
-            while(left < right){
-                int sum = nums[left] + nums[right];
-                if(sum < target){
-                    ++left;
-                    continue;
-                }
-
-                if(sum > target){
-                    --right;
-                    continue;
-                }
-
-                res.emplace_back({nums[i], nums[left], nums[right]});
-                //去重
-                while(left < right && nums[left] == nums[left+1]){
-                    ++left;
-                }
-                while(left < right && nums[right] == nums[right-1]){
-                    ++left;
-                }
-                ++left;
-                --right;
-            }
+        vector<vector<string>> res;
+        for (const auto& [_, val] : groups){
+            res.push_back(move(val));
         }
-
         return res;
     }
 };
