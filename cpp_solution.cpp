@@ -1,36 +1,32 @@
-#include <string>
-#include <vector>
-#include <unordered_map>
-#include <utility>
+#include <algorithm>
+#include <array>
+#include <strint>
 
 using namespace std;
 
 class Solution {
 public:
-    vector<vector<string>> groupAnagrams(vector<string> & strs){
-        auto makeKey = [](const string& str) -> string {
-            vector<int> cnt(26,0);
-            for(char c : str){
-                ++cnt[c-'a'];
+    int characterReplacement(string s, int k) {
+        array<int, 26> freq{};
+        int left = 0;
+        int maxFreq = 0;
+        int longest = 0;
+
+        for(int right = 0; right < static_cast<int>(s.size()); ++right){
+            int idx = s[right] - 'A';
+            ++freq[idx];
+
+            //更小的maxFreq不会产生最优答案
+            maxFreq = max(maxFreq, freq[idx]);
+
+            if(right - left + 1 - maxFreq > k){
+                --freq[s[left] - 'A'];
+                ++left;
             }
 
-            string key;
-            for(int x : cnt){
-                key += "#" + to_string(x);
-            }
-            return key;
-        };
-
-        unordered_map<string, vector<string>> groups;
-        groups.reserve(strs.size());
-        for(const auto& str : strs){
-            groups[makeKey(str)].push_back(str);
+            longest = max(longest, right - left + 1);
         }
 
-        vector<vector<string>> res;
-        for (const auto& [_, val] : groups){
-            res.push_back(move(val));
-        }
-        return res;
+        return longest;
     }
 };
